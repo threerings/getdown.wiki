@@ -93,7 +93,7 @@ Note that if your app is allowed to run in *offline mode*, Getdown will delete t
 file once it has used it to update to the version specified in that file.
 
 Getdown includes code that aids in this last-resort update process. See `updateVersionAndRelaunch`
-in [LaunchUtil](http://getdown.googlecode.com/svn/apidocs/com/threerings/getdown/util/LaunchUtil.html).
+in [LaunchUtil](https://github.com/threerings/getdown/blob/master/src/main/java/com/threerings/getdown/util/LaunchUtil.java).
 
 ### Using Patch Files
 
