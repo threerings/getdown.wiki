@@ -1,7 +1,5 @@
 _An anatomy of the getdown.txt file._
 
-# `getdown.txt`
-
 The `getdown.txt` file contains all of the configuration information used by Getdown to control the
 downloading, installing, patching and execution of your application. Herein we describe all of the
 configuration options available.
