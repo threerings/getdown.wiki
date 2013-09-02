@@ -3,9 +3,9 @@ _An overview of Getdown's design._
 Getdown consists of a single jar file that contains the code for downloading and validating files
 along with images and configuration provided by the deploying application to brand the display
 shown to the user while downloading and installing files. A JRE must also be deployed on the
-machine that uses Getdown. Civilized operating systems like Mac OS X come with one already
-installed, other OSes — for business (Microsoft), or philosophical (Linux) reasons — will require
-that a JRE be installed along with Getdown.
+machine that uses Getdown. Unfortunately most operating systems do not bundle a JRE by default
+these days, but Sun/Oracle has been pretty good about shoving one down everyone's throat at some
+point during their lifetime as a computer user.
 
 # Control files
 
