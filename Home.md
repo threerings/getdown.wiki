@@ -2,19 +2,19 @@ _Overview of the Getdown documentation._
 
 ## Usage Documentation
 
-- [Quick tutorial](Quick-Start)
-- [Anatomy of the `getdown.txt` file](Getdown-Dot-Text)
-- [Integrating Getdown into your build](Build-Integration)
-- [Building platform-specific installers](Installers)
-- [Using Getdown as an applet](Applet-Mode)
-- [Updating Getdown](Updating Getdown)
-- [Using explicitly controlled versions](Versioned Mode)
-- [Generating patch-files for faster updates](Version-Patches)
+- [Quick tutorial](wiki/Quick-Start)
+- [Anatomy of the `getdown.txt` file](wiki/Getdown-Dot-Text)
+- [Integrating Getdown into your build](wiki/Build-Integration)
+- [Building platform-specific installers](wiki/Installers)
+- [Using Getdown as an applet](wiki/Applet-Mode)
+- [Updating Getdown](wiki/Updating Getdown)
+- [Using explicitly controlled versions](wiki/Versioned Mode)
+- [Generating patch-files for faster updates](wiki/Version-Patches)
 
 ## Background Documentation
 
-- [An explanation of why Getdown was created](Rationale)
-- [Details on the design motivations for Getdown](Design)
+- [An explanation of why Getdown was created](wiki/Rationale)
+- [Details on the design motivations for Getdown](wiki/Design)
 
 ## Google Group
 
