@@ -13,7 +13,7 @@ tool on the contents of your project.
 
 The `getdown.txt` file contains everything that Getdown needs to know to deploy and update your
 application. Here we'll show a very basic `getdown.txt` file, and you can refer to
-[[Getdown Dot Text|this full description]] for info on all of the configuration options.
+[this full description](Getdown Dot Text) for info on all of the configuration options.
 
 Here is a basic `getdown.txt` file, which we'll explain in comments in the file:
 
@@ -60,7 +60,7 @@ report:
 And you should then see a `digest.txt` file in your `myapp` directory along with your client.
 
 Instructions for generating the `digest.txt` as a part of your application build can be found on
-the [[Build Integration|build integration]] page.
+the [build integration](Build Integration) page.
 
 ## Hosting
 
@@ -117,7 +117,7 @@ redownloaded.
 Note that this is how Getdown behaves in __versionless__ mode. It is also possible for applications
 to provide an explicit version number for each application and control exactly when Getdown
 attempts to download a new version of the application. For details on this mode of operation see
-[[Versioned Mode|the documentation on explicit-versioned mode]].
+[the documentation on explicit-versioned mode](Versioned Mode).
 
 ## More Details
 
