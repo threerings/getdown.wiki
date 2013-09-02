@@ -24,7 +24,7 @@ More details on signing will be provided below.
 ## Applet tag
 
 Running Getdown as an applet requires creating an applet tag, which will contain basic metadata,
-some of which is duplicated from the [[Getdown Dot Text|getdown.txt file]] to allow the applet to
+some of which is duplicated from the [getdown.txt file](Getdown-Dot-Text) to allow the applet to
 start up more quickly and to provide a pretty user interface.
 
 Here is an example applet tag:
@@ -155,4 +155,4 @@ trigger the process of installing the Java plugin if the user does not already h
 Note that we only require JDK 1.5 in our `<object>` tag above, you may wish to require JDK 1.6, or
 you may want to use Getdown's support for running intself in a 1.5 JDK and then automatically
 downloading and installing a 1.6 (or newer) JDK as a part of the application download process. See
-[the documentation on getdown.txt](Getdown-Dot-Txt) for details.
+[the documentation on getdown.txt](Getdown-Dot-Text) for details.
