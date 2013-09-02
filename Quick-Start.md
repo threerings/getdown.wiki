@@ -134,4 +134,4 @@ of the application. For details on this mode of operation see [[Versioned Mode|t
 
 ## More Details
 
-See the main [[Documentation|documentation]] page for more details.
+See the main [documentation](Home) page for more details.
