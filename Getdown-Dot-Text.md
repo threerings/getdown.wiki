@@ -97,7 +97,7 @@ patch to improve the management of unpacked resources.
 The various interface configuration parameters described below are shown on this annotated image of
 Getdown in operation:
 
-[ui_diagram.png]
+[[ui_diagram.png]]
 
 ### ui.name (required)
 
