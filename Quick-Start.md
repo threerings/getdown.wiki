@@ -40,8 +40,8 @@ be downloaded:
 ## `digest.txt`
 
 The `digest.txt` file is created by running `com.threerings.getdown.tools.Digester` on your Getdown
-project directory. First download `getdown-tools.jar` from the
-[downloads page](http://code.google.com/p/getdown/downloads/list).
+project directory. First download `getdown-X.Y.jar` from
+[Maven Central](http://repo2.maven.org/maven2/com/threerings/getdown/).
 
 Now, supposing you have a directory structure that looks like so:
 
@@ -50,7 +50,7 @@ Now, supposing you have a directory structure that looks like so:
 
 You can generate the `digest.txt` file like so:
 
-    % java -classpath getdown-tools.jar com.threerings.getdown.tools.Digester myapp
+    % java -classpath getdown-X.Y.jar com.threerings.getdown.tools.Digester myapp
 
 Where `myapp` is the path to the `myapp` directory that contains your client files. This will
 report:
@@ -73,11 +73,10 @@ via normal HTTP.
 ## Testing
 
 To test that your application is working. You can do the following. First download the
-`getdown-client.jar` client jar file from the
-[downloads page](http://code.google.com/p/getdown/downloads/list). Now create a "stub" installation
-directory that looks like the following:
+`getdown-X.Y.jar` client jar file from [Maven Central]. Now create a "stub" installation directory
+that looks like the following (copy `getdown-X.Y.jar` to `getdown.jar`):
 
-    myapp/getdown-client.jar
+    myapp/getdown.jar
     myapp/getdown.txt
 
 But the contents of the `getdown.txt` file in your stub directory need contain only a single line:
@@ -90,7 +89,7 @@ an applet). But for now, we can run Getdown manually from the command line.
 
 With the above directory structure set up, run the following command:
 
-    % java -jar myapp/getdown-client.jar myapp
+    % java -jar myapp/getdown-X.Y.jar myapp
 
 This will run Getdown, and cause it to download and validate your application and then execute it.
 
@@ -122,3 +121,5 @@ attempts to download a new version of the application. For details on this mode 
 ## More Details
 
 See the main [documentation](Home) page for more details.
+
+[Maven Central]: http://repo2.maven.org/maven2/com/threerings/getdown/
