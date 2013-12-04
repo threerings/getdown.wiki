@@ -282,13 +282,13 @@ seen [for Windows](http://s3download.banghowdy.com/client/java_windows.jar) and
 
 An example configuration for custom JVM installation is as follows:
 
-    java_version = 1050006
+    java_min_version = 1050006
     java_location = [windows] /client/java_windows.jar
     java_location = [linux] /client/java_linux.jar
 
-The `java_version` directive specifies the minimum version of JVM needed. This version is obtained
-from the output of `System.getProperty("java.version")` in the following way. `java.version` is of
-the form `MAJ.MIN.REV_PATCH`. A numeric value is computed that is equal to:
+The `java_min_version` directive specifies the minimum version of JVM needed. This version is
+obtained from the output of `System.getProperty("java.version")` in the following way.
+`java.version` is of the form `MAJ.MIN.REV_PATCH`. A numeric value is computed that is equal to:
 
     PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ))
 
@@ -299,8 +299,14 @@ the JVM specified by the `java_location` directive. As shown above, this should 
 platform-specific alternatives (see below for details on platform-specific directives) for each
 platform for which a JVM is available for download.
 
-One can also specify that an exact version of the JVM is required, and Getdown will attempt to
-download a JVM if the installed JVM does not exactly match the version in `java_version`. This
+Note that `java_version` is supported as a legacy alias of `java_min_version`.
+
+One can also specify a maximum JVM version using the same format as `java_min_version` using the
+`java_max_version` property. If the JVM used to invoke Getdown exceeds the max version, the same
+attempt to download and use the `java_location` JVM is made.
+
+Lastly, one can specify that an exact version of the JVM is required, and Getdown will attempt to
+download a JVM if the installed JVM does not exactly match the version in `java_min_version`. This
 behavior is activated via:
 
     java_exact_version_required = true
@@ -313,7 +319,7 @@ means that any path component of the `appbase` will be ignored. Thus we may stil
 example:
 
     appbase = http://s3download.banghowdy.com/bang/client/%VERSION%
-    java_version = 1050006
+    java_min_version = 1050006
     java_location = [windows] /client/java_windows.jar
     java_location = [linux] /client/java_linux.jar
 
