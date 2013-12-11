@@ -107,6 +107,16 @@ wants a name to be displayed.
 
 ### ui.background
 
+The background color. This will default to white or black, depending on the brightness of the
+`ui.progress_text`. Even if using a background image there may be a brief moment when just this
+background color is shown.
+
+The color should be specified as a hexadecimal RGB value (with no leading `#`). For example:
+
+    ui.background = 3399AA
+
+### ui.background_image
+
 This specifies an image resource which will be displayed as the background of the window shown by
 Getdown while it is downloading and installing your application.
 
@@ -216,12 +226,22 @@ as a hexadecimal RGB value (with no leading `#`). For example:
 
     ui.status_text = FFFFFF
 
+### ui.text_shadow
+
+If specified, all text will be drawn with a shadow in this color.
+
+    ui.text_shadow = 330000
+
 ### ui.install_error
 
 This should contain a URL that will be shown to the user if an unrecoverable error occurs during
 download, installation or launch. Getdown makes every effort to automatically recover from any
 errors, but if it is unable to recover, it will display a message instructing the user to visit the
 URL specified by `ui.install_error`.
+
+### ui.mac_dock_icon
+
+The relative file path to the dock icon to use on OS X.
 
 ## Launcher Configuration
 
