@@ -43,8 +43,12 @@ If you use the Maven Ant tasks to obtain dependencies for your build, you can av
 
 ## Maven Integration
 
-A [Maven plugin](https://bitbucket.org/joxley/getdown-maven-plugin) exists for generating the
-`digest.txt` from a Maven build.
+A [Maven plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) exists which handles the
+creation of the entire `appdir` based on the configuration in your `pom.xml`. See the plugin's
+project page for details on configuring it.
+
+Another [Maven plugin](https://bitbucket.org/joxley/getdown-maven-plugin) exists that just
+generates the `digest.txt` from a Maven build.
 
 You must ensure that a `getdown.txt` file is copied to the `target` (or specified `appdir`)
 directory during the build process. Then setup the plugin as shown below:
