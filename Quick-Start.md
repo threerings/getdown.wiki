@@ -9,7 +9,7 @@ A Getdown project uses two metafiles: `getdown.txt` and `digest.txt`. The `getdo
 create yourself (we'll explain that in a moment), and the `digest.txt` file is created by running a
 tool on the contents of your project.
 
-## `getdown.txt`
+## getdown.txt
 
 The `getdown.txt` file contains everything that Getdown needs to know to deploy and update your
 application. Here we'll show a very basic `getdown.txt` file, and you can refer to
@@ -37,7 +37,7 @@ be downloaded:
 - http://myapplication.com/myapp/digest.txt
 - http://myapplication.com/myapp/application.jar
 
-## `digest.txt`
+## digest.txt
 
 The `digest.txt` file is created by running `com.threerings.getdown.tools.Digester` on your Getdown
 project directory. First download `getdown-X.Y.jar` from
