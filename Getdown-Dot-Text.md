@@ -321,8 +321,7 @@ platform for which a JVM is available for download.
 
     PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ))
 
-Thus the above configuration is specifying a requirement for Java version `1.5.0_06` or newer. See
-below for customizing the system property used to identify the JVM version.
+Thus the above configuration is specifying a requirement for Java version `1.5.0_06` or newer.
 
 One can customize the means by which the JVM version is identified, for example, to include the
 build version. This is accomplished via `java_version_prop` and `java_version_regex`. For example:
