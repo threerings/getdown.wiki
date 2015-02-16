@@ -354,6 +354,10 @@ will attempt to download a JVM if the installed JVM does not exactly match the v
 
     java_exact_version_required = true
 
+This can also be accomplished by setting `java_min_version` and `java_max_version` to the same
+value, but legacy and the convenience of not repeating a long complicated number in your
+configuration motivates us to keep both approaches.
+
 **JVM download URL**: Note that in the above configuration, we are taking advantage of a property
 of URL composition. The full URL to the JVM will be computed by combining the value of
 `java_location` with the value of `appbase`. However, in this case `java_location` is an absolute
