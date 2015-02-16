@@ -306,21 +306,40 @@ An example configuration for custom JVM installation is as follows:
     java_location = [windows] /client/java_windows.jar
     java_location = [linux] /client/java_linux.jar
 
-The `java_min_version` directive specifies the minimum version of JVM needed. This version is
-obtained from the output of `System.getProperty("java.version")` in the following way.
-`java.version` is of the form `MAJ.MIN.REV_PATCH`. A numeric value is computed that is equal to:
-
-    PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ))
-
-Thus the above configuration is specifying a requirement for Java version `1.5.0_06` or newer. See
-below for customizing the system property used to identify the JVM version.
+The `java_min_version` directive specifies the minimum version of JVM needed. Note that
+`java_version` is supported as a legacy alias of `java_min_version`.
 
 If the JVM used to invoke Getdown is not of sufficiently high version, it will attempt to download
 the JVM specified by the `java_location` directive. As shown above, this should include
 platform-specific alternatives (see below for details on platform-specific directives) for each
 platform for which a JVM is available for download.
 
-Note that `java_version` is supported as a legacy alias of `java_min_version`.
+
+**JVM version identification**: By default, the JVM version is obtained from the output of
+`System.getProperty("java.version")` in the following way. `java.version` is of the form
+`MAJ.MIN.REV_PATCH`. A numeric value is computed that is equal to:
+
+    PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ))
+
+Thus the above configuration is specifying a requirement for Java version `1.5.0_06` or newer. See
+below for customizing the system property used to identify the JVM version.
+
+One can customize the means by which the JVM version is identified, for example, to include the
+build version. This is accomplished via `java_version_prop` and `java_version_regex`. For example:
+
+    java_version_prop = java.runtime.version
+    java_version_regex = (\d+)\.(\d+)\.(\d+)(_\d+)?(-b\d+)?
+
+will cause Getdown to inspect the `java.runtime.version` system property, which is of the form
+`MAJ.MIN.REV_PATCH-bBUILD`. It constructs a single long value based on that by combining the
+numbers matched by the regular expression in the same way as above:
+
+    BUILD + 100 * (PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ)))
+
+Note that any optional part of the regular expression will be treated as zero if it does not exist.
+Note also that the integer parsing done for the string matched by each group simply ignores all
+non-digit characters. This allows you to match `(_\d+)?` as a single simple group and the leading
+underscore will be ignored.
 
 **Max JVM version**: One can also specify a maximum JVM version using the same format as
 `java_min_version` using the `java_max_version` property. If the JVM used to invoke Getdown exceeds
