@@ -336,8 +336,8 @@ numbers matched by the regular expression in the same way as above:
     BUILD + 100 * (PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ)))
 
 If you customize the version identification thusly, you must be sure to include the build version
-in your `java_min_version` and related properties. A version would look like `108003113` rather
-than just `1080031`.
+in your `java_min_version` and related properties. A version would look like `108003113` (parsed
+from `1.8.0_31-b13`) rather than just `1080031`.
 
 Note that any optional part of the regular expression will be treated as zero if it does not exist.
 Note also that the integer parsing done for the string matched by each group simply ignores all
