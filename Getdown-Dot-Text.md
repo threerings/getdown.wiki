@@ -339,10 +339,10 @@ If you customize the version identification thusly, you must be sure to include 
 in your `java_min_version` and related properties. A version would look like `108003113` (parsed
 from `1.8.0_31-b13`) rather than just `1080031`.
 
-Note that any optional part of the regular expression will be treated as zero if it does not exist.
-Note also that the integer parsing done for the string matched by each group simply ignores all
-non-digit characters. This allows you to match `(_\d+)?` as a single simple group and the leading
-underscore will be ignored.
+Note that any optional group in the regular expression will be treated as zero if it does not
+exist. Note also that the integer parsing done for the string matched by each group simply ignores
+all non-digit characters. This allows you to match `(_\d+)?` as a single simple group and the
+leading underscore will be ignored.
 
 **Max JVM version**: One can also specify a maximum JVM version using the same format as
 `java_min_version` using the `java_max_version` property. If the JVM used to invoke Getdown exceeds
