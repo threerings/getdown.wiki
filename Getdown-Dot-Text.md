@@ -312,7 +312,8 @@ obtained from the output of `System.getProperty("java.version")` in the followin
 
     PATCH + 100 * (REV + 100 * (MIN + 100 * MAJ))
 
-Thus the above configuration is specifying a requirement for Java version `1.5.0_06` or newer.
+Thus the above configuration is specifying a requirement for Java version `1.5.0_06` or newer. See
+below for customizing the system property used to identify the JVM version.
 
 If the JVM used to invoke Getdown is not of sufficiently high version, it will attempt to download
 the JVM specified by the `java_location` directive. As shown above, this should include
@@ -321,22 +322,22 @@ platform for which a JVM is available for download.
 
 Note that `java_version` is supported as a legacy alias of `java_min_version`.
 
-One can also specify a maximum JVM version using the same format as `java_min_version` using the
-`java_max_version` property. If the JVM used to invoke Getdown exceeds the max version, the same
-attempt to download and use the `java_location` JVM is made.
+**Max JVM version**: One can also specify a maximum JVM version using the same format as
+`java_min_version` using the `java_max_version` property. If the JVM used to invoke Getdown exceeds
+the max version, the same attempt to download and use the `java_location` JVM is made.
 
-Lastly, one can specify that an exact version of the JVM is required, and Getdown will attempt to
-download a JVM if the installed JVM does not exactly match the version in `java_min_version`. This
-behavior is activated via:
+**Exact JVM version**: One can specify that an exact version of the JVM is required, and Getdown
+will attempt to download a JVM if the installed JVM does not exactly match the version in
+`java_min_version`. This behavior is activated via:
 
     java_exact_version_required = true
 
-Note that in the above configuration, we are taking advantage of a property of URL composition. The
-full URL to the JVM will be computed by combining the value of `java_location` with the value of
-`appbase`. However, in this case `java_location` is an absolute path (it starts with a `/`) which
-means that any path component of the `appbase` will be ignored. Thus we may still have a versioned
-`appbase` without having to replicate our JVMs every time we make a release of our application. For
-example:
+**JVM download URL**: Note that in the above configuration, we are taking advantage of a property
+of URL composition. The full URL to the JVM will be computed by combining the value of
+`java_location` with the value of `appbase`. However, in this case `java_location` is an absolute
+path (it starts with a `/`) which means that any path component of the `appbase` will be ignored.
+Thus we may still have a versioned `appbase` without having to replicate our JVMs every time we
+make a release of our application. For example:
 
     appbase = http://s3download.banghowdy.com/bang/client/%VERSION%
     java_min_version = 1050006
