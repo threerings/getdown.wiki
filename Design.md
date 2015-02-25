@@ -25,7 +25,7 @@ argument (or system property) to your application when it is invoked. See below 
 
 Note: all control files are in UTF-8 encoding.
 
-The getdown.txt file looks like so:
+The `getdown.txt` file looks like so:
 
     # This indicates the version of the application defined by this
     # Getdown deployment file. It must be a single integer. If this
@@ -72,7 +72,7 @@ The getdown.txt file looks like so:
     apparg = peanuts
     apparg = %APPDIR%
 
-The digest.txt file looks like so:
+The `digest.txt` file looks like so:
 
     getdown.txt = 06ddb6c55541fa9ef179a4c5029412df
     application.jar = 20261a3bd402f339b6a3cb213bb821c7
