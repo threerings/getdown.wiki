@@ -232,6 +232,11 @@ If specified, all text will be drawn with a shadow in this color.
 
     ui.text_shadow = 330000
 
+### ui.hide_decorations
+
+If `true`, this will cause window decorations to be hidden on the Getdown progress window. Defaults
+to `false`.
+
 ### ui.install_error
 
 This should contain a URL that will be shown to the user if an unrecoverable error occurs during
