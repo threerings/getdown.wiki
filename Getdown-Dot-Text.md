@@ -302,8 +302,8 @@ use when running your application.
 
 You are required to package the JVMs for the platforms you wish to support into `.jar` files that
 have the same structure as an installed version of that JVM. Examples of such `.jar` files can be
-seen [for Windows](http://s3download.banghowdy.com/client/java_windows.jar) and
-[for Linux](http://s3download.banghowdy.com/client/java_linux.jar).
+seen [for Windows](http://download.threerings.net/yoclient/java_windows.jar) and
+[for Linux](http://download.threerings.net/yoclient/java_linux.jar).
 
 **Note**: the packed JVM must be in a top-level directory named `java_vm`. Getdown will unpack the
 JVM into the app directory and it must then be able to find:
