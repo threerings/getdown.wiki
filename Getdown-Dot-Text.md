@@ -305,6 +305,16 @@ have the same structure as an installed version of that JVM. Examples of such `.
 seen [for Windows](http://s3download.banghowdy.com/client/java_windows.jar) and
 [for Linux](http://s3download.banghowdy.com/client/java_linux.jar).
 
+**Note**: the packed JVM must be in a top-level directory named `java_vm`. Getdown will unpack the
+JVM into the app directory and it must then be able to find:
+
+```
+%appdir%/java_vm/bin/java (or java.exe for a Windows JVM)
+```
+
+otherwise it will be unable to use the custom JVM and will fall back to the JVM used to launch
+Getdown.
+
 An example configuration for custom JVM installation is as follows:
 
     java_min_version = 1050006
