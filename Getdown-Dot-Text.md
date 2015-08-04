@@ -436,14 +436,14 @@ The above configuration uses only the platform identifier, returned by
 by `System.getProperty("os.arch")`. This is done by following the platform identifier with a `-`
 and then adding the desired architecture. For example:
 
-    resource = [linux-x86_64] native/liblwjgl64.so
+    resource = [linux-amd64] native/liblwjgl64.so
     resource = [linux-i386] native/liblwjgl.so
     resource = [linux-i386] native/libopenal.so
-    resource = [linux-x86_64] native/libopenal64.so
-    resource = [windows-i386] native/lwjgl.dll
-    resource = [windows-x86_64] native/lwjgl64.dll
-    resource = [windows-i386] native/OpenAL32.dll
-    resource = [windows-x86_64] native/OpenAL64.dll
+    resource = [linux-amd64] native/libopenal64.so
+    resource = [windows-x86] native/lwjgl.dll
+    resource = [windows-amd64] native/lwjgl64.dll
+    resource = [windows-x86] native/OpenAL32.dll
+    resource = [windows-amd64] native/OpenAL64.dll
     resource = [mac os x] native/liblwjgl.jnilib
     resource = [mac os x] native/openal.dylib
     jvmarg = -Djava.library.path=%APPDIR%/native
