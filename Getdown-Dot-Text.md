@@ -98,16 +98,12 @@ It is also possible to use [Pack200] packed jar files for your application's cod
 configured via the `ucode` directive, as Pack200 packed jar files must be unpacked before they can
 be used. For example:
 
-    ucode = application.jar.pack
-    ucode = sharedlib.jar.pack
-    ucode = extras/extracode.jar.pack
+    ucode = application.jar.pack.gz
+    ucode = sharedlib.jar.pack.gz
+    ucode = extras/extracode.jar.pack.gz
 
 These will be unpacked to `application.jar`, `sharedlib.jar` and `extras/extracode.jar` so be sure
 the unpacked jar paths do not conflict with other code or resources included in your app.
-
-Getdown also supports `.pack.gz` packed jar files, wherein one gzips the resulting `.jar.pack` file
-for further compression. If the jar file name ends with `.pack.gz` then Getdown will automatically
-ungzip it before un-Pack200-ing it.
 
 ## User Interface Configuration
 
