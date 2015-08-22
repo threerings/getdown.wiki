@@ -92,6 +92,23 @@ jar file. No care is taken to explicitly delete old resources that do not exist 
 file. As such, resource unpacking should be used with care. Motivated users are welcome to submit a
 patch to improve the management of unpacked resources.
 
+### Pack200 packed code
+
+It is also possible to use Pack200 packed jar files for your application's code. Those are
+configured via the `ucode` directive, as Pack200 packed jar files must be unpacked before they can
+be used. For example:
+
+    ucode = application.jar.pack
+    ucode = sharedlib.jar.pack
+    ucode = extras/extracode.jar.pack
+
+These will be unpacked to `application.jar`, `sharedlib.jar` and `extras/extracode.jar` so be sure
+the unpacked jar paths do not conflict with other code or resources included in your app.
+
+Getdown also supports `.pack.gz` packed jar files, wherein one gzips the resulting `.jar.pack` file
+for further compression. If the jar file name ends with `.pack.gz` then Getdown will automatically
+ungzip it before un-Pack200-ing it.
+
 ## User Interface Configuration
 
 The various interface configuration parameters described below are shown on this annotated image of
