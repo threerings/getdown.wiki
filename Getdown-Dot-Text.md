@@ -94,7 +94,7 @@ patch to improve the management of unpacked resources.
 
 ### Pack200 packed code
 
-It is also possible to use Pack200 packed jar files for your application's code. Those are
+It is also possible to use [Pack200] packed jar files for your application's code. Those are
 configured via the `ucode` directive, as Pack200 packed jar files must be unpacked before they can
 be used. For example:
 
@@ -509,3 +509,5 @@ massively multiplayer online game clients.
 
 - [Puzzle Pirates getdown.txt](http://download.threerings.net/yoclient/client/getdown.txt)
 - [Bang! Howdy getdown.txt](http://download.threerings.net/bang/client/getdown.txt)
+
+[Pack200]: http://docs.oracle.com/javase/7/docs/technotes/tools/share/pack200.html
