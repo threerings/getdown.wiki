@@ -415,6 +415,30 @@ The identifier supplied for `app_id` will be used to select the application entr
     class = foo.bar.MainApp          # the default entry point
     editor.class = foo.bar.EditorApp # the entry point used for app id 'editor'
 
+When using an `app_id`, Getdown will only use `apparg` values that are also prefixed by your
+`app_id`, so you might have configuration like so:
+
+    class = foo.bar.MainApp
+    apparg = mainarg1
+    apparg = mainarg2
+
+    editor.class = foo.bar.EditorApp
+    editor.apparg = editorarg1
+    editor.apparg = editorarg2
+
+When using `app_id` the handling of `jvmarg` configuration is somewhat different. The unprefixed
+`jvmarg` settings are always passed to all applications. You can also supply `app_id` prefixed
+values which are only passed to the `app_id` in question:
+
+    class = foo.bar.MainApp
+    jvmarg = -ea # enable assertions
+
+    editor.class = foo.bar.EditorApp
+    editor.jvmarg = -mx1024M # moar memory for editor!
+
+So in the above, the default app will have `-ea` passed to its JVM, and the editor app will have
+`-ea -mx1024M` passed to its JVM.
+
 ## Platform-specific Configuration
 
 Getdown supports custom configuration on a per-platform basis. This can be used to download native
