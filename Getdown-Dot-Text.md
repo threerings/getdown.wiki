@@ -303,9 +303,8 @@ configure the heap size, set system properties, or anything else that is needed.
     jvmarg = -Dappdir=%APPDIR%
     jvmarg = -Dversion=%VERSION%
 
-Note that `%APPDIR%` will be replaced with the full path to the application install directory and
-`%VERSION%` will be replaced with the current version, if the application is running in versioned
-mode.
+See [Variable substitutions](#variable-substitutions) for the meaning of `%APPDIR%` and
+`%VERSION%`.
 
 ### apparg
 
@@ -317,9 +316,8 @@ supplied to apparg will be passed, in order, to the application when it is launc
     apparg = --version
     apparg = %VERSION%
 
-Note that `%APPDIR%` will be replaced with the full path to the application install directory and
-`%VERSION%` will be replaced with the current version, if the application is running in versioned
-mode.
+See [Variable substitutions](#variable-substitutions) for the meaning of `%APPDIR%` and
+`%VERSION%`.
 
 ### Custom Java Installation
 
@@ -454,6 +452,18 @@ values which are only passed to the `app_id` in question:
 
 So in the above, the default app will have `-ea` passed to its JVM, and the editor app will have
 `-ea -mx1024M` passed to its JVM.
+
+## Variable substitutions
+
+Most configuration parameters can have certain variables substituted into their text. Getdown
+provides two built-in substitutions:
+
+* `%APPDIR%` is be replaced with the full path to the application install directory.
+* `%VERSION%` is be replaced with the current version, if the application is running in versioned
+  mode.
+
+You can also specify `%ENV.NAME%` and `NAME` will be looked up in the shell environment and the
+value of that environment variable will be used as the replacement text.
 
 ## Platform-specific Configuration
 
