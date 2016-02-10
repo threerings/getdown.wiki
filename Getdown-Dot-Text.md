@@ -458,9 +458,9 @@ So in the above, the default app will have `-ea` passed to its JVM, and the edit
 Most configuration parameters can have certain variables substituted into their text. Getdown
 provides two built-in substitutions:
 
-* `%APPDIR%` is be replaced with the full path to the application install directory.
-* `%VERSION%` is be replaced with the current version, if the application is running in versioned
-  mode.
+* `%APPDIR%` is replaced with the full path to the application install directory.
+* `%VERSION%` is replaced with the current app version. The application must be running in
+  versioned mode, otherwise `0` is substituted.
 
 You can also specify `%ENV.NAME%` and `NAME` will be looked up in the shell environment and the
 value of that environment variable will be used as the replacement text.
