@@ -277,6 +277,22 @@ For example:
 
 The specified class should exist in one of the jar files configured with the `code` directive.
 
+Alternatively, you can specify the reserved word `manifest` for your class name, like so:
+
+    class = manifest
+
+and Getdown will launch your application as:
+
+    java -jar code.jar
+
+In order to use this mode, you must specify _only one_ `code` directive with a single jar file to
+be passed as an argument to `java -jar`. It is also not possible to use this mode if you are using
+`-Ddirect=true` to launch your application in the same JVM in which Getdown is running.
+
+When using the `manifest` option, you can include additional code jar files using the `resource`
+directive and embed a classpath that includes those additional jar files into your primary jar
+file.
+
 ### jvmarg
 
 This supplies arguments to the JVM. Multiple `jvmarg` directives may be used. These can be used to
