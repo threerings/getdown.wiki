@@ -61,6 +61,7 @@ The `getdown.txt` file looks like so:
     jvmarg = -Xmx128M
     jvmarg = -Dmonkeys=true
     jvmarg = -Dappdir=%APPDIR%
+    jvmarg = %ENV.foo%
     
     # This defines the main class of your application. This should contain a
     # main() function which will be the entry point to your code.
