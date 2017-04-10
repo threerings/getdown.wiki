@@ -23,4 +23,4 @@ TBD (makeself installer)
 
 You can see an example of how to build all of the above installers here:
 
-[https://github.com/samskivert/coreen/tree/master/client/installers]
+[https://github.com/samskivert/coreen/tree/master/client/installers](https://github.com/samskivert/coreen/tree/master/client/installers)
