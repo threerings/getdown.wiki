@@ -10,7 +10,8 @@ optional.
 ## Comments
 
 Comments start with the `#` character and continue to the end of the line. Any text in a comment is
-ignored by Getdown.
+ignored by Getdown. Note the configuration option `strict_comments` below, which influences this
+behavior.
 
 ## Metadata Configuration
 
@@ -91,6 +92,12 @@ file, downloads the new `.jar` file and unpacks the new file, overwriting files 
 jar file. No care is taken to explicitly delete old resources that do not exist in the new resource
 file. As such, resource unpacking should be used with care. Motivated users are welcome to submit a
 patch to improve the management of unpacked resources.
+
+### strict_comments
+
+When this directive is set to `true`, Getdown only treats `#` as a comment start character if it
+occurs in column 0. If it is unset, or set to anything other than `true`, comment characters will
+take effect regardless of where they appear on a line.
 
 ### Pack200 packed code
 
