@@ -47,6 +47,8 @@ A [Maven plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) exists
 creation of the entire `appdir` based on the configuration in your `pom.xml`. See the plugin's
 project page for details on configuring it.
 
+ ---
+
 Another [Maven plugin](https://bitbucket.org/joxley/getdown-maven-plugin) exists that just
 generates the `digest.txt` from a Maven build.
 
