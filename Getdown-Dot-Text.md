@@ -30,7 +30,7 @@ __[versioned mode](Versioned-Mode)__. Such a URL looks like this:
 
 ### version
 
-When Getdown is running in __[versioned mode](Versioned Mode)__, this contains the version number
+When Getdown is running in __[versioned mode](Versioned-Mode)__, this contains the version number
 of this particular application installation. This should be a simply 64-bit integer for which
 larger numbers means newer versions. A common approach is to generate the version at build time
 using a timestamp of the form `YYYYMMDDHHMMSS`.
