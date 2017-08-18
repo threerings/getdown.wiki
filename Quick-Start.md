@@ -74,7 +74,7 @@ via normal HTTP.
 
 To test that your application is working. You can do the following. First download the
 `getdown-X.Y.jar` client jar file from [Maven Central]. Now create a "stub" installation directory
-that looks like the following (copy `getdown-X.Y.jar` to `getdown.jar`):
+that looks like the following (change `getdown-X.Y.jar` to `getdown.jar`):
 
     myapp/getdown.jar
     myapp/getdown.txt
@@ -96,7 +96,7 @@ This will run Getdown, and cause it to download and validate your application an
 ## Installers and Applet
 
 Creating per-platform installers is unfortunately a more complex process than can be described in
-this quick start. See the [|installers](Installers) page for detailed instructions.
+this quick start. See the [installers](Installers) page for detailed instructions.
 
 If you wish to run Getdown as a signed applet, in lieu of or along side downloadable installers,
 see the [applet mode](Applet-Mode) page for detailed instructions.
