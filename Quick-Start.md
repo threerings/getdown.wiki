@@ -13,7 +13,7 @@ tool on the contents of your project.
 
 The `getdown.txt` file contains everything that Getdown needs to know to deploy and update your
 application. Here we'll show a very basic `getdown.txt` file, and you can refer to
-[this full description](Getdown Dot Text) for info on all of the configuration options.
+[this full description](Getdown-Dot-Text) for info on all of the configuration options.
 
 Here is a basic `getdown.txt` file, which we'll explain in comments in the file:
 
