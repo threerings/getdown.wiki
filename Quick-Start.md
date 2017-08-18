@@ -116,7 +116,7 @@ redownloaded.
 Note that this is how Getdown behaves in __versionless__ mode. It is also possible for applications
 to provide an explicit version number for each application and control exactly when Getdown
 attempts to download a new version of the application. For details on this mode of operation see
-[the documentation on explicit-versioned mode](Versioned Mode).
+[the documentation on explicit-versioned mode](Versioned-Mode).
 
 ## More Details
 
