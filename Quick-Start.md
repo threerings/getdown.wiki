@@ -60,7 +60,7 @@ report:
 And you should then see a `digest.txt` file in your `myapp` directory along with your client.
 
 Instructions for generating the `digest.txt` as a part of your application build can be found on
-the [build integration](Build Integration) page.
+the [build integration](Build-Integration) page.
 
 ## Hosting
 
