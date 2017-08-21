@@ -7,8 +7,8 @@ _Overview of the Getdown documentation._
 - [Integrating Getdown into your build](wiki/Build-Integration)
 - [Building platform-specific installers](wiki/Installers)
 - [Using Getdown as an applet](wiki/Applet-Mode)
-- [Updating Getdown](wiki/Updating Getdown)
-- [Using explicitly controlled versions](wiki/Versioned Mode)
+- [Updating Getdown](wiki/Updating-Getdown)
+- [Using explicitly controlled versions](wiki/Versioned-Mode)
 - [Generating patch-files for faster updates](wiki/Version-Patches)
 
 ## Background Documentation
