@@ -9,7 +9,7 @@ installers.
 
 ## Windows
 
-TBD (NSIS installer)
+Here's [an example](https://github.com/TurekBot/getdownwindowsinstaller) using [rockfireredmoon's plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) and [the NSIS installer](http://nsis.sourceforge.net/Download)
 
 ## Mac OS X
 
