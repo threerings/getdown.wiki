@@ -69,6 +69,8 @@ they can be loaded directly, rather than loading them from `.jar` files, which i
 decompression overhead (and prevents the use of `mmap` to map files directly into memory from the
 filesystem). Unpacking resources currently only works for `.jar` files.
 
+*Unpacked resources:*
+
 To request that a resource be unpacked once it has been downloaded and its checksum verified, use
 the `uresource` directive. For example:
 
@@ -92,6 +94,15 @@ file, downloads the new `.jar` file and unpacks the new file, overwriting files 
 jar file. No care is taken to explicitly delete old resources that do not exist in the new resource
 file. As such, resource unpacking should be used with care. Motivated users are welcome to submit a
 patch to improve the management of unpacked resources.
+
+*Executable resources:*
+
+To request that a resource be marked as executable (for shell scripts installed on Unix-based
+operating systems), use the `xresource` directive. For example:
+
+    xresource = script.sh
+
+Such resources will be marked as executable so that they can be run from the shell.
 
 ### strict_comments
 
