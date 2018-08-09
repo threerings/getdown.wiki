@@ -1,9 +1,9 @@
 _How to launch Getdown as an applet._
 
-**NOTE:** applets are an obsolete technology that are no longer supported by most web browsers.
-Getdown used to support running as a signed applet, but this is not a viable way to deploy Java
-applications in today's modern web. See [JEP 289](http://openjdk.java.net/jeps/289) for info on the
-deprecation of the Java applet technology.
+> **NOTE:** applets are an obsolete technology that are no longer supported by most web browsers.
+> Getdown used to support running as a signed applet, but this is not a viable way to deploy Java
+> applications in today's modern web. See [JEP 289](http://openjdk.java.net/jeps/289) for info on the
+> deprecation of the Java applet technology.
 
 It is possible to run Getdown as a signed applet, which will then download and launch your
 application. This can provide an "in the web browser" experience. It is even possible to have
