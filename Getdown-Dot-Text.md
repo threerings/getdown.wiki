@@ -268,6 +268,19 @@ If specified, all text will be drawn with a shadow in this color.
 If `true`, this will cause window decorations to be hidden on the Getdown progress window. Defaults
 to `false`.
 
+### ui.min_show_seconds
+
+Controls the minimum number of seconds for which the Getdown UI will be shown, if Getdown ends up
+showing the UI at all. Getdown tries to avoid showing its UI: it only shows it if it thinks that it
+will have to perform an operation that will take longer than a second.
+
+Having a non-zero minimum show time ensures that Getdown will not flash a window up on the screen
+and immediately dismiss it before the user has a chance to read what is shown on the window. Random
+windows flashing up and disappearing can be stressful and confusing to people, so we try to avoid
+it.
+
+Defaults to `5` seconds.
+
 ### ui.install_error
 
 This should contain a URL that will be shown to the user if an unrecoverable error occurs during
