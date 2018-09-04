@@ -9,8 +9,8 @@ Starting with Getdown 1.8, the project was split into multiple Maven modules, ea
 appropriate dependencies.
 
   * `core` - contains the main logic for reading app manifests (the `getdown.txt` file) and
-    updating and verifying an apps code and resources
-  * `tools` - contains the main logic for generating `digest.txt` files and `JarDiff` patch files
+    updating and verifying an apps code and resources, as well as logic for generating `digest.txt`
+    files and `JarDiff` patch files
   * `launcher` - contains the Getdown launcher "application", which handles downloading, updating
     and running the target application
   * `ant` - contains the code to integrate with the [Ant] build tool to generate `digest.txt` files
