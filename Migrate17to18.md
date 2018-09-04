@@ -16,7 +16,7 @@ appropriate dependencies.
   * `ant` - contains the code to integrate with the [Ant] build tool to generate `digest.txt` files
     as part of an automated build
 
-(Note that the Maven integration lives in a separate project maintained by a third party.)
+(Note that the Maven integration lives in separate projects maintained by a third parties.)
 
 ## Build integration changes
 
@@ -42,3 +42,4 @@ You can see this [commit] to the getdown-testapp to see exactly what was needed 
 simple application from Getdown 1.7 to 1.8.
 
 [commit]: https://github.com/threerings/getdown-testapp/commit/7e780d385be6aecbbae3030931dea6ca833afb62
+[Ant]: https://ant.apache.org/
