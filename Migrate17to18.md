@@ -20,23 +20,16 @@ appropriate dependencies.
 
 ## Build integration changes
 
-The two main changes needed to update your build to use the new multimodule Getdown are:
+The three main changes needed to update your build to use the new multimodule Getdown are:
 
   * The old Maven artifact for the launcher was `com.threerings:getdown`, the new artifact is
     `com.threerings.getdown:getdown-launcher`.
   * The old Maven artifact for Ant integration (which some Maven builds used in conjunction with
     the `maven-antrun-plugin`) was `com.threerings:getdown`, the new artifact is
     `com.threerings.getdown:getdown-ant`.
-
-If your app also depends on the Getdown code, for example to use
-`LaunchUtil.updateVersionAndRelaunch` you can either:
-
-  * depend on the `com.threerings.getdown:getdown-core` artifact, which itself depends on the
-    `com.samskivert:samskivert` artifact which will now also get incorporated into your build
-  * or, depend on the `com.threerings.getdown:getdown-launcher` artifact, which does not
-    transitively depend on `com.samskivert:samskivert` but rather includes the necessary samskivert
-    code directly via Proguard, but also includes all of the launcher UI code which your app
-    presumably does not use
+  * The old Maven artifact on which to depend if you used Getdown code in your app (for example to
+    use `LaunchUtil.updateVersionAndRelaunch`) was `com.threerings:getdown`, the new artifact is
+    `com.threerings.getdown:getdown-core`.
 
 You can see this [commit] to the getdown-testapp to see exactly what was needed to migrate that
 simple application from Getdown 1.7 to 1.8.
