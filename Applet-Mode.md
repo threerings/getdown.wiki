@@ -2,8 +2,8 @@ _How to launch Getdown as an applet._
 
 > **NOTE:** applets are an obsolete technology that are no longer supported by most web browsers.
 > Getdown used to support running as a signed applet, but this is not a viable way to deploy Java
-> applications in today's modern web. See [JEP 289](http://openjdk.java.net/jeps/289) for info on the
-> deprecation of the Java applet technology.
+> applications in today's modern web. See [JEP 289](http://openjdk.java.net/jeps/289) for info on
+> the deprecation of the Java applet technology.
 
 It is possible to run Getdown as a signed applet, which will then download and launch your
 application. This can provide an "in the web browser" experience. It is even possible to have
@@ -14,7 +14,7 @@ application to take over the Getdown window, so that you can provide a very appl
 
 Because Getdown must run as a signed applet, so that it has privileges to write to the user's file
 system and launch a separate JVM, you must sign the getdown-client.jar file with a
-[code signing certificate](http://download.oracle.com/javase/1.4.2/docs/guide/plugin/developer_guide/rsa_signing.html).
+[code signing certificate](https://download.oracle.com/javase/1.4.2/docs/guide/plugin/developer_guide/rsa_signing.html).
 
 As Getdown is a general purpose launching mechanism, it is also necessary to sign your Getdown
 metadata with the same certificate. Otherwise Getdown could be used by anyone to run arbitrary
@@ -36,13 +36,13 @@ Here is an example applet tag:
 
 ```html
 <object height="253" width="424" type="application/x-java-applet;version=1.5"
-        archive="http://myapp.com/client/getdown-client.jar">
-  <param name="archive" value="http://myapp.com/client/getdown-client.jar"/>
+        archive="https://myapp.com/client/getdown-client.jar">
+  <param name="archive" value="https://myapp.com/client/getdown-client.jar"/>
   <param name="code" value="com.threerings.getdown.launcher.GetdownApplet"/>
   <param name="appname" value="myapp"/>
-  <param name="appbase" value="http://myapp.com/client/"/>
-  <param name="bgimage" value="http://myapp.com/client//background.png"/>
-  <param name="errorbgimage" value="http://myapp.com/client/background_error.jpg"/>
+  <param name="appbase" value="https://myapp.com/client/"/>
+  <param name="bgimage" value="https://myapp.com/client//background.png"/>
+  <param name="errorbgimage" value="https://myapp.com/client/background_error.jpg"/>
   <param name="ui.status" value="30, 60, 364, 80"/>
   <param name="ui.status_text" value="FFEC48"/>
   <div class="nojava">You must first install Java to play this game in your browser!</div>

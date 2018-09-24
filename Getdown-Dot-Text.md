@@ -20,13 +20,13 @@ behavior.
 This defines the URL at which your application's data can be downloaded. It is simply a URL which
 serves as a prefix to all of the other files in your `getdown.txt` file.
 
-For example, if your `appbase` was `http://myapp.com/myapp/` and your `getdown.txt` file contained
+For example, if your `appbase` was `https://myapp.com/myapp/` and your `getdown.txt` file contained
 a code resource `code = code/myapp.jar`, Getdown will attempt to download that code resource at the
-URL `http://myapp.com/myapp/code/myapp.jar`.
+URL `https://myapp.com/myapp/code/myapp.jar`.
 
 This URL can also contain a __version token__ which is used when Getdown is running in
 __[versioned mode](Versioned-Mode)__. Such a URL looks like this:
-`http://myapp.com/myapp/%VERSION%/`.
+`https://myapp.com/myapp/%VERSION%/`.
 
 ### version
 
@@ -178,10 +178,10 @@ are atop the normal image.
 This configures an icon image to be used by the Getdown application launcher. Like `ui.background`,
 the referenced image should be supplied with your installer and as a resource. The image will be
 loaded and supplied to a call to
-[Frame.setIconImage](http://download.oracle.com/javase/6/docs/api/java/awt/Frame.html#setIconImage%28java.awt.Image%29).
+[Frame.setIconImage](https://download.oracle.com/javase/6/docs/api/java/awt/Frame.html#setIconImage%28java.awt.Image%29).
 
 Multiple images may also be supplied, and they will be supplied, in order, to a call to
-[Window.setIconImages](http://download.oracle.com/javase/6/docs/api/java/awt/Window.html#setIconImages%28java.util.List%29).
+[Window.setIconImages](https://download.oracle.com/javase/6/docs/api/java/awt/Window.html#setIconImages%28java.util.List%29).
 The order of the images in the `getdown.txt` file will dictate the order of the images passed to
 the `setIconImages` call. For example:
 
@@ -360,8 +360,8 @@ use when running your application.
 
 You are required to package the JVMs for the platforms you wish to support into `.jar` files that
 have the same structure as an installed version of that JVM. Examples of such `.jar` files can be
-seen [for Windows](http://download.threerings.net/yoclient/java_windows.jar) and
-[for Linux](http://download.threerings.net/yoclient/java_linux.jar).
+seen [for Windows](https://download.threerings.net/yoclient/java_windows.jar) and
+[for Linux](https://download.threerings.net/yoclient/java_linux.jar).
 
 **Note**: the packed JVM must be in a top-level directory named `java_vm`. Getdown will unpack the
 JVM into the app directory and it must then be able to find:
@@ -438,14 +438,14 @@ path (it starts with a `/`) which means that any path component of the `appbase`
 Thus we may still have a versioned `appbase` without having to replicate our JVMs every time we
 make a release of our application. For example:
 
-    appbase = http://s3download.banghowdy.com/bang/client/%VERSION%
+    appbase = https://s3download.banghowdy.com/bang/client/%VERSION%
     java_min_version = 1050006
     java_location = [windows] /client/java_windows.jar
     java_location = [linux] /client/java_linux.jar
 
 will yield the following URL for downloading the JVM on Linux:
 
-    http://s3download.banghowdy.com/client/java_linux.jar
+    https://s3download.banghowdy.com/client/java_linux.jar
 
 ### Alternative Entry Points
 
@@ -510,7 +510,7 @@ Getdown is running on that platform. Marking an option is done as follows:
     option = [!platform] data
     option = [!platform-architecture] data
 
-For example, to specify native library resources for the [LWJGL](http://lwjgl.org) OpenGL bindings,
+For example, to specify native library resources for the [LWJGL](https://lwjgl.org) OpenGL bindings,
 one would supply the following:
 
     resource = [linux] native/liblwjgl64.so
@@ -554,7 +554,7 @@ during application installation.
 
 Details TBD. Example:
 
-    tracking_url = http://mytracker.net/some/tracking/prefix
+    tracking_url = https://mytracker.net/some/tracking/prefix
     tracking_url_suffix=some/tracking/suffix
     tracking_percents = 5, 25, 50, 75, 99
     tracking_cookie_name=UID
@@ -581,10 +581,10 @@ Details TBD. Example:
 ## Complete Examples
 
 All of the above directives can be seen in action in the complete examples offered by the
-[Puzzle Pirates](http://www.puzzlepirates.com/) and [Bang! Howdy](http://www.banghowdy.com/)
+[Puzzle Pirates](https://www.puzzlepirates.com/) and [Spiral Knights](https://www.spiralknights.com/)
 massively multiplayer online game clients.
 
-- [Puzzle Pirates getdown.txt](http://download.threerings.net/yoclient/client/getdown.txt)
-- [Bang! Howdy getdown.txt](http://download.threerings.net/bang/client/getdown.txt)
+- [Puzzle Pirates getdown.txt](https://download.threerings.net/yoclient/client/getdown.txt)
+- [Spiral Knights getdown.txt](https://gamemedia2.spiralknights.com/spiral/client/getdown.txt)
 
-[Pack200]: http://docs.oracle.com/javase/7/docs/technotes/tools/share/pack200.html
+[Pack200]: https://docs.oracle.com/javase/7/docs/technotes/tools/share/pack200.html

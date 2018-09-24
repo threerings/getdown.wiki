@@ -18,7 +18,7 @@ application. Here we'll show a very basic `getdown.txt` file, and you can refer 
 Here is a basic `getdown.txt` file, which we'll explain in comments in the file:
 
     # The URL from which the client is downloaded
-    appbase = http://myapplication.com/myapp/
+    appbase = https://myapplication.com/myapp/
     
     # UI Configuration
     ui.name = My Application
@@ -33,15 +33,14 @@ The `appbase` is the URL from which your client will be downloaded. All of the f
 `getdown.txt` are relative to this URL. For example, in the above case, the following files would
 be downloaded:
 
-- http://myapplication.com/myapp/getdown.txt
-- http://myapplication.com/myapp/digest.txt
-- http://myapplication.com/myapp/application.jar
+- https://myapplication.com/myapp/getdown.txt
+- https://myapplication.com/myapp/digest.txt
+- https://myapplication.com/myapp/application.jar
 
 ## digest.txt
 
 The `digest.txt` file is created by running `com.threerings.getdown.tools.Digester` on your Getdown
-project directory. First download `getdown-X.Y.jar` from
-[Maven Central](http://repo2.maven.org/maven2/com/threerings/getdown/).
+project directory. First download `getdown-X.Y.jar` from [Maven Central].
 
 Now, supposing you have a directory structure that looks like so:
 
@@ -66,7 +65,7 @@ the [build integration](Build-Integration) page.
 
 The `myapp` directory now contains everything you need to serve your application via Getdown. You
 will need to put the contents of `myapp` on your webserver so that it can be downloaded via the
-`http://myapplication.com/myapp/` URL described in your `getdown.txt` file. The webserver does not
+`https://myapplication.com/myapp/` URL described in your `getdown.txt` file. The webserver does not
 need to support any special features, it just needs to serve the contents of the `myapp` directory
 via normal HTTP.
 
@@ -81,7 +80,7 @@ that looks like the following (change `getdown-X.Y.jar` to `getdown.jar`):
 
 But the contents of the `getdown.txt` file in your stub directory need contain only a single line:
 
-    appbase = http://myapplication.com/myapp/
+    appbase = https://myapplication.com/myapp/
 
 Eventually, you will create per-platform installers that create this stub directory and set up
 application launchers that are appropriate to the platform in question (or you'll launch Getdown as
@@ -122,4 +121,4 @@ attempts to download a new version of the application. For details on this mode 
 
 See the main [documentation](Home) page for more details.
 
-[Maven Central]: http://repo2.maven.org/maven2/com/threerings/getdown/
+[Maven Central]: https://repo.maven.apache.org/maven2/com/threerings/getdown/
