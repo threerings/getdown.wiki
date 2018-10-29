@@ -9,6 +9,17 @@ A Getdown project uses two metafiles: `getdown.txt` and `digest.txt`. The `getdo
 create yourself (we'll explain that in a moment), and the `digest.txt` file is created by running a
 tool on the contents of your project.
 
+Note: at some point we changed the algorithms used by the `digest.txt` file to hash and sign the
+contents of applications (because the state of the art hashing algorithms in 2004, when Getdown was
+created, were eventually deprecated due to being too easily broken). It was not possible to do this
+in a way that was backwards compatible, so we had to introduce a second `digest2.txt` file. Getdown
+uses the `digest2.txt` file when it exists. So even though the documentation refers to a single
+`digest.txt` file, now all Getdown app distributions contain both a `digest.txt` file and a
+`digest2.txt` file.
+
+If your app has never shipped with the old `digest.txt` file, you can omit it from your app
+distribution and only use a `digest2.txt` file, but it's often simpler to just include them both.
+
 ## getdown.txt
 
 The `getdown.txt` file contains everything that Getdown needs to know to deploy and update your
