@@ -3,10 +3,6 @@ _A quick introduction to Getdown_
 Here we'll walk you through the basic structure of a Getdown project and the steps needed to create
 and serve it.
 
-You may also wish to look at the [Getdown Testapp](https://github.com/threerings/getdown-testapp)
-project which shows a simple app with a Maven build that creates all the necessary files to update
-the app via Getdown.
-
 ## Metafiles
 
 A Getdown project uses two metafiles: `getdown.txt` and `digest.txt`. The `getdown.txt` file you

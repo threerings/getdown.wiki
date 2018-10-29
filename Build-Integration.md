@@ -4,6 +4,10 @@ As described in the [quick start](Quick-Start) documentation, it is necessary to
 digester to create a `digest.txt` file when building your application deployment. This can be done
 as a part of your app build.
 
+You may also wish to look at the [Getdown Testapp](https://github.com/threerings/getdown-testapp)
+project which shows a simple app with a Maven build that creates all the necessary files to update
+the app via Getdown.
+
 ## Maven Integration
 
 A [Maven plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) exists which handles the
