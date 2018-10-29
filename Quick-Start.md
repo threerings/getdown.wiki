@@ -3,6 +3,10 @@ _A quick introduction to Getdown_
 Here we'll walk you through the basic structure of a Getdown project and the steps needed to create
 and serve it.
 
+You may also wish to look at the [Getdown Testapp](https://github.com/threerings/getdown-testapp)
+project which shows a simple app with a Maven build that creates all the necessary files to update
+the app via Getdown.
+
 ## Metafiles
 
 A Getdown project uses two metafiles: `getdown.txt` and `digest.txt`. The `getdown.txt` file you
@@ -40,7 +44,7 @@ be downloaded:
 ## digest.txt
 
 The `digest.txt` file is created by running `com.threerings.getdown.tools.Digester` on your Getdown
-project directory. First download `getdown-X.Y.jar` from [Maven Central].
+project directory. First download `getdown-core-X.Y.jar` from [Maven Central].
 
 Now, supposing you have a directory structure that looks like so:
 
@@ -71,9 +75,10 @@ via normal HTTP.
 
 ## Testing
 
-To test that your application is working. You can do the following. First download the
-`getdown-X.Y.jar` client jar file from [Maven Central]. Now create a "stub" installation directory
-that looks like the following (change `getdown-X.Y.jar` to `getdown.jar`):
+To test that your application is working. You can do the following: download the
+`getdown-launcher-X.Y.jar` client jar file from [Maven Central], then create a "stub" installation
+directory that looks like the following (rename the downloaded `getdown-launcher-X.Y.jar` to
+`getdown.jar`):
 
     myapp/getdown.jar
     myapp/getdown.txt
@@ -88,7 +93,7 @@ an applet). But for now, we can run Getdown manually from the command line.
 
 With the above directory structure set up, run the following command:
 
-    % java -jar myapp/getdown-X.Y.jar myapp
+    % java -jar myapp/getdown.jar myapp
 
 This will run Getdown, and cause it to download and validate your application and then execute it.
 
@@ -96,9 +101,6 @@ This will run Getdown, and cause it to download and validate your application an
 
 Creating per-platform installers is unfortunately a more complex process than can be described in
 this quick start. See the [installers](Installers) page for detailed instructions.
-
-If you wish to run Getdown as a signed applet, in lieu of or along side downloadable installers,
-see the [applet mode](Applet-Mode) page for detailed instructions.
 
 ## Updating Your App
 
