@@ -4,12 +4,11 @@ If you wish your application to be invoked like a normal platform native applica
 create separate installers for each platform you wish to support. Here we provide instructions for
 creating installers for Windows, Mac OS X and Linux.
 
-Alternatively, you can run Getdown [as an applet](Applet-Mode) and avoid creating per-platform
-installers.
-
 ## Windows
 
-Here's [an example](https://github.com/TurekBot/getdownwindowsinstaller) using [rockfireredmoon's plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) and [the NSIS installer](http://nsis.sourceforge.net/Download)
+Here's [an example](https://github.com/TurekBot/getdownwindowsinstaller) using
+[rockfireredmoon's plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) and
+[the NSIS installer](http://nsis.sourceforge.net/Download)
 
 ## Mac OS X
 

@@ -95,8 +95,8 @@ But the contents of the `getdown.txt` file in your stub directory need contain o
     appbase = https://myapplication.com/myapp/
 
 Eventually, you will create per-platform installers that create this stub directory and set up
-application launchers that are appropriate to the platform in question (or you'll launch Getdown as
-an applet). But for now, we can run Getdown manually from the command line.
+application launchers that are appropriate to the platform in question. But for now, we can run
+Getdown manually from the command line.
 
 With the above directory structure set up, run the following command:
 
@@ -104,7 +104,7 @@ With the above directory structure set up, run the following command:
 
 This will run Getdown, and cause it to download and validate your application and then execute it.
 
-## Installers and Applet
+## Installers
 
 Creating per-platform installers is unfortunately a more complex process than can be described in
 this quick start. See the [installers](Installers) page for detailed instructions.
