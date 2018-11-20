@@ -51,7 +51,8 @@ be downloaded:
 ## digest.txt
 
 The `digest.txt` file is created by running `com.threerings.getdown.tools.Digester` on your Getdown
-project directory. First download `getdown-core-X.Y.jar` from [Maven Central].
+project directory. First download `getdown-core-X.Y.jar` from
+[Maven Central](https://repo.maven.apache.org/maven2/com/threerings/getdown/getdown-core).
 
 Now, supposing you have a directory structure that looks like so:
 
@@ -60,7 +61,7 @@ Now, supposing you have a directory structure that looks like so:
 
 You can generate the `digest.txt` file like so:
 
-    % java -classpath getdown-X.Y.jar com.threerings.getdown.tools.Digester myapp
+    % java -classpath getdown-core-X.Y.jar com.threerings.getdown.tools.Digester myapp
 
 Where `myapp` is the path to the `myapp` directory that contains your client files. This will
 report:
@@ -83,9 +84,10 @@ via normal HTTP.
 ## Testing
 
 To test that your application is working. You can do the following: download the
-`getdown-launcher-X.Y.jar` client jar file from [Maven Central], then create a "stub" installation
-directory that looks like the following (rename the downloaded `getdown-launcher-X.Y.jar` to
-`getdown.jar`):
+`getdown-launcher-X.Y.jar` client jar file from
+[Maven Central](https://repo.maven.apache.org/maven2/com/threerings/getdown/getdown-launcher),
+then create a "stub" installation directory that looks like the following (rename the downloaded
+`getdown-launcher-X.Y.jar` to `getdown.jar`):
 
     myapp/getdown.jar
     myapp/getdown.txt
