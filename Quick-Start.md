@@ -3,6 +3,9 @@ _A quick introduction to Getdown_
 Here we'll walk you through the basic structure of a Getdown project and the steps needed to create
 and serve it.
 
+Note: there is also a simple [demonstration app](https://github.com/threerings/getdown-testapp)
+which you can inspect to see all of these parts fully assembled.
+
 ## Metafiles
 
 A Getdown project uses two metafiles: `getdown.txt` and `digest.txt`. The `getdown.txt` file you
