@@ -41,6 +41,12 @@ By default, Getdown will fail if it is running a non-versioned application and c
 server configured in `appbase` to check for updates. If you add `allow_offline = true` to your
 `getdown.txt`, Getdown will ignore such failures and allow the application to be run anyway.
 
+### max_concurrent_downloads
+
+By default, Getdown will download no more than two resources simultaneously. You can raise (or
+lower) this value based on your preference for saturating the internets. Values below one will be
+clamped to one.
+
 ## Code and Resource Configuration
 
 ### code
