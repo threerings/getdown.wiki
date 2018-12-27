@@ -19,7 +19,7 @@ an invocation parameter (allow us to resort to the Unix command line for an exam
 
     % java -jar getdown-client.jar /your/app/dir
 
-Before invoking the application, Getdown will chdir to the application deployment directory to
+Before invoking the application, Getdown will `chdir` to the application deployment directory to
 simplify the life of simple applications. It is also possible to provide the directory as an
 argument (or system property) to your application when it is invoked. See below for details.
 
@@ -87,7 +87,7 @@ Each file in the deployment is listed along with its MD5 digest, and to ensure t
 digest file itself, the meta property contains the MD5 digest of the concatenation of all files and
 digests contained in the digest file.
 
-The version.txt file contains a single integer (in ASCII text) which indicates the latest version
+The `version.txt` file contains a single integer (in ASCII text) which indicates the latest version
 of the application. This version may not yet be installed and in fact, this is how the application
 indicates to the Getdown system that a new version of the application is available and should be
 installed. The application must determine that a new version is available by its own means because
@@ -100,23 +100,23 @@ applications), it can just issue an HTTP request and write the result out to the
 
 When Getdown is invoked, it takes the following steps:
 
-1. Read in the contents of the getdown.txt, digest.txt and version.txt files.
-2. Validate the MD5 digest of the digest.txt file. If it is corrupt, attempt to download a new copy
+1. Read in the contents of the `getdown.txt`, `digest.txt` and `version.txt` files.
+2. Validate the MD5 digest of the `digest.txt` file. If it is corrupt, attempt to download a new copy
 and restart.
-3. Validate the MD5 digest of the getdown.txt file. If it is corrupt, attempt to download a new
+3. Validate the MD5 digest of the `getdown.txt` file. If it is corrupt, attempt to download a new
 copy and restart.
-4. If the version specified in version.txt is greater than the version specified in getdown.txt
+4. If the version specified in `version.txt is greater than the version specified in `getdown.txt`
 proceed to the Upgrade path, otherwise, proceed with the Validation path.
 
 ### Validation path
 
 1. For each code and resource file, there may or may not exist an associated validation marker file
-which has the same path as the original file with a v appended to its name. For example:
-application.jar would have an associated application.jarv file.
+which has the same path as the original file with a `v` appended to its name. For example:
+`application.jar` would have an associated `application.jarv` file.
 2. If the file itself does not exist, delete any associated validation file and download the file
 itself.
 3. If the validation file exists, assume the file is validated and continue with the next file.
-4. Compute the MD5 digest of the file and compare it with the value in the digest.txt file.
+4. Compute the MD5 digest of the file and compare it with the value in the `digest.txt` file.
 5. If they are the same, create the validation file and continue with the next file.
 6. If they differ, delete the original file and return to step 2.
 7. Once all files are validated, proceed to the Execution path.
@@ -124,28 +124,28 @@ itself.
 ### Upgrade path
 
 1. Delete all validation files for the current installation.
-2. Compute the appbase for one version higher than the currently installed version.
-3. Download the getdown.txt and digest.txt files for that version to a temporary location.
+2. Compute the `appbase` for one version higher than the currently installed version.
+3. Download the `getdown.txt` and `digest.txt` files for that version to a temporary location.
 4. Validate the MD5 digest of both files, if either fails, return to step 3.
-5. Attempt to download a patch.dat file using the target version's appbase.
+5. Attempt to download a `patch.dat` file using the target version's `appbase`.
 6. If such a file was located, apply the patch, otherwise proceed to the Last ditch upgrade path.
-7. Replace the getdown.txt and digest.txt files with the target version files.
-8. If we have reached the version.txt version, proceed to the Validation path otherwise return to
+7. Replace the `getdown.txt` and `digest.txt` files with the target version files.
+8. If we have reached the `version.txt` version, proceed to the Validation path otherwise return to
 step 2 and install the next version.
 
 ### Last ditch upgrade path
 
-1. Compute the appbase for the version.txt version.
-2. Download the getdown.txt and digest.txt files for the target version.
+1. Compute the `appbase` for the `version.txt` version.
+2. Download the `getdown.txt` and `digest.txt` files for the target version.
 3. Validate the MD5 digest of both files, if either fails, return to step 2.
-4. Replace the current getdown.txt and digest.txt files with the target version files.
+4. Replace the current `getdown.txt` and `digest.txt` files with the target version files.
 5. Proceed to the Validation path. Any currently installed files that have changed from the
 installed version to the desired version will fail their digest check and be deleted and
 redownloaded.
 
 ### Execution path
 
-1. Construct the command line based on the information in getdown.txt.
+1. Construct the command line based on the information in `getdown.txt`.
 2. Execute the command line in a separate process.
 3. If the command immediately fails: assume one or more of the jar files are corrupt, delete all
 validation marker files and restart.
@@ -155,7 +155,7 @@ validation marker files and restart.
 
 One of the strengths of Getdown is that it is designed with failure in mind, a sentiment I can't
 say was foremost on the mind of the designers of Java Web Start. As such, we assume that at any
-point, network connections can go away, gamma rays can twiddle bits on a user's harddrive, monkeys
+point, network connections can go away, gamma rays can twiddle bits on a user's hard drive, monkeys
 can break into a user's house in the middle of the night and fire up the hex editor. Everything
 outside our servers is a jungle and we treat it as such. Probable failure scenarios and their
 recovery are thus outlined below:
@@ -167,38 +167,38 @@ If that check fails, we delete the original and download the file anew.
 
 A code or resource file becomes corrupt after previously being successfully installed If the
 application discovers an integrity problem, it can simply delete the validation marker file which
-will cause Getdown to validate and redownload the file on the next invocation. Alternatively, we
-may wish to implement a system whereby periodically files are revalidated based on an interval
-defined in the getdown.txt file. During application startup, we stat() the validation files, so we
+will cause Getdown to validate and re-download the file on the next invocation. Alternatively, we
+may wish to implement a system whereby periodically files are re-validated based on an interval
+defined in the `getdown.txt` file. During application startup, we `stat()` the validation files, so we
 can easily compare the last modified time of those files to the current time and force a
-revalidation of a file that hasn't been validated in sufficiently long.
+re-validation of a file that hasn't been validated in sufficiently long.
 
-### The digest.txt file becomes corrupt
+### The `digest.txt` file becomes corrupt
 
 It contains an internal integrity check, so we will immediately discover the error and simply
-redownload the file.
+re-download the file.
 
-### The getdown.txt file becomes corrupt
+### The `getdown.txt` file becomes corrupt
 
-As we must obtain our appbase information from the getdown.txt file, we go ahead and use whatever
-appbase we can find in the current getdown.txt file and attempt to redownload getdown.txt. If that
-file became corrupt in just the right way, it could corrupt the appbase and we would be hosed.
+As we must obtain our `appbase` information from the `getdown.txt` file, we go ahead and use whatever
+`appbase` we can find in the current `getdown.txt` file and attempt to re-download `getdown.txt`. If that
+file became corrupt in just the right way, it could corrupt the `appbase` and we would be hosed.
 However, in that one case, the user could rerun the installer, which would overwrite the
-getdown.txt file with a fresh copy and we could recover from there. We could require that the URL
-be passed as an argument to the getdown-client.jar JVM invocation, but the file that passes that
+`getdown.txt` file with a fresh copy and we could recover from there. We could require that the URL
+be passed as an argument to the `getdown-client.jar` JVM invocation, but the file that passes that
 argument could also become corrupt, so it doesn't buy us any robustness. Obviously, we can't
-automatically recover if the user formats their harddrive either. Every system has some
+automatically recover if the user formats their hard drive either. Every system has some
 limitations, we simply work to minimize them.
 
-### The version.txt file becomes corrupt
+### The `version.txt` file becomes corrupt
 
-In the event that the version.txt file does not contain a valid integer, we simply ignore it and
+In the event that the `version.txt` file does not contain a valid integer, we simply ignore it and
 assume the current version is the desired version and run the application. It is then responsible
-for recreating a valid version.txt file if it knows that the current version is out of date. The
-application must be vigilant about reporting errors in creating the version.txt file because one
-can imagine a scenario where the user's harddrive is full and the application fails to create the
-version.txt file and reruns Getdown with the expectation that it can do something about it, when in
-reality the application needs to tell the user to free up some harddrive space so that it can
+for recreating a valid `version.txt` file if it knows that the current version is out of date. The
+application must be vigilant about reporting errors in creating the `version.txt` file because one
+can imagine a scenario where the user's hard drive is full and the application fails to create the
+`version.txt` file and reruns Getdown with the expectation that it can do something about it, when in
+reality the application needs to tell the user to free up some hard drive space so that it can
 create the file properly.
 
 ### The user's drive is full or their network connection is down
@@ -206,7 +206,7 @@ create the file properly.
 If at any point we attempt a process, fail, and retry more than three times, we report to the user
 the most sensible information we can offer based on our knowledge of the failure (network timeout,
 failure to write to a file, etc.) and instruct them to either try again later or do something to
-remedy the problem (run scandisk, free up some harddrive space, etc.). The user should never have
+remedy the problem (run `scandisk`, free up some hard drive space, etc.). The user should never have
 to do anything other than simply rerun the application after taking some remedial action and it
 should cleanly pick up where it left off with the upgrade and installation process.
 
@@ -218,10 +218,10 @@ application is stored in a separate directory on the distribution server. This s
 process of deployment which is as follows:
 
 1. Install all application files into the appropriate directory on the deployment server.
-2. Create (or copy from a previous version and modify) the getdown.txt file for the version in
+2. Create (or copy from a previous version and modify) the `getdown.txt` file for the version in
 question. Place it with the application files in the appropriate directory.
-3. Run a provided tool to generate the digest.txt file. This tool can also be informed of the
-deployment directory for the previous version of the application and it will generate a patch.dat
+3. Run the provided tool to generate the `digest.txt` file. This tool can also be informed of the
+deployment directory for the previous version of the application and it will generate a `patch.dat`
 file that the Getdown client can use to upgrade from the previous version to this version. The
 format of that file and the exact patch mechanism is not defined here.
 4. If the application is deployed across a set of replicated servers, all files in the application
