@@ -58,12 +58,14 @@ The final configuration, `latest`, will be described in the next section.
 ### Determining Latest Version
 
 Getdown provides two mechanisms for determining the latest version of your app. The first is a
-convenience that streamlines the user experience and the second is a fallback mechanism to ensures
+convenience that streamlines the user experience and the second is a fallback mechanism to ensure
 that your app will be updated when necessary, regardless of whether or not the first mechanism was
 able to succeed.
 
-The first mechanism is to use the (optional) `latest` URL in your `getdown.txt`. This
-points to a URL which always contains the `getdown.txt` file for the latest version of your app.
+#### Mechanism #1: `Latest` URL
+
+The first mechanism is to provide the `latest` URL in your `getdown.txt`. This URL should point to a `getdown.txt` file for the latest version of your app. [[An example|Versioned Mode#Version Components]] can be seen above.
+
 Because this URL does not change when your app is updated (the contents do, but the URL itself
 remains the same), there is a possibility that a client will see out of date data when downloading
 this URL. Even if you provide the proper cache control headers, there are (or at least have been)
@@ -76,6 +78,8 @@ add:
     Cache-control: no-cache
 
 to the HTTP headers returned when fetching the `latest` URL.
+
+#### Mechanism #2: Fallback
 
 In addition to the `latest` URL, Getdown also looks for a file named `version.txt` in `appdir`,
 which contains (in ASCII text) the latest version of the app. For example:
