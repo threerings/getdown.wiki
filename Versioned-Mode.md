@@ -31,8 +31,8 @@ The `getdown.txt` of a versioned app will have metadata like the following at it
 
 The `version` defines a `long` integer value which must monotonically increase. A simple technique
 for generating monotonically increasing versions is to use
-[SimpleDateFormat](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) (or
-something similar) with a formatting string of `yyyyMMddHHmmss". That is how the example version is
+[`SimpleDateFormat`](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) (or
+something similar) with a formatting string of `yyyyMMddHHmmss`. That is how the example version is
 generated.
 
 The `appbase` URL then contains `%VERSION%` which is replaced with the actual version of the app
@@ -62,7 +62,7 @@ convenience that streamlines the user experience and the second is a fallback me
 that your app will be updated when necessary, regardless of whether or not the first mechanism was
 able to succeed.
 
-The first mechanism is to use the (optional) `latest` URL provided in your `getdown.txt`. This
+The first mechanism is to use the (optional) `latest` URL in your `getdown.txt`. This
 points to a URL which always contains the `getdown.txt` file for the latest version of your app.
 Because this URL does not change when your app is updated (the contents do, but the URL itself
 remains the same), there is a possibility that a client will see out of date data when downloading
@@ -89,8 +89,7 @@ version into `version.txt` and relaunch Getdown which will trigger an app update
 ensures that there is always some last resort mechanism for updating the app, even if unintentional
 caching prevents Getdown from discovering the latest version of the app via the `latest` URL.
 
-Note that if your app is allowed to run in *offline mode*, Getdown will delete the `version.txt`
-file once it has used it to update to the version specified in that file.
+Note that if your app is allowed to run in *[[offline mode|Getdown Dot Text#allow_offline]]*, Getdown will delete the `version.txt` file once it has used it to update to the version specified in that file.
 
 Getdown includes code that aids in this last-resort update process. See `updateVersionAndRelaunch`
 in [LaunchUtil](https://github.com/threerings/getdown/blob/master/src/main/java/com/threerings/getdown/util/LaunchUtil.java).
