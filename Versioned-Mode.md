@@ -79,7 +79,7 @@ add:
 
 to the HTTP headers returned when fetching the `latest` URL.
 
-#### Mechanism #2: Fallback
+#### Mechanism #2: Update Version and Re-Launch
 
 In addition to the `latest` URL, Getdown also looks for a file named `version.txt` in `appdir`,
 which contains (in ASCII text) the latest version of the app. For example:
