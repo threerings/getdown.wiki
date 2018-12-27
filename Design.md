@@ -94,7 +94,7 @@ installed. The application must determine that a new version is available by its
 we can't trust HTTP to do it. Chances are, any application for which version updates are critical
 (ie. massively multiplayer online games) has its own mechanism of knowing whether or not it is
 using the appropriate version and for those in which updates are not critical (ie. standalone
-applications), it can just issue an HTTP request and write the result out to the version.txt file.
+applications), it can just issue an HTTP request and write the result out to the `version.txt` file.
 
 # Normal operation
 
@@ -105,7 +105,7 @@ When Getdown is invoked, it takes the following steps:
 and restart.
 3. Validate the MD5 digest of the `getdown.txt` file. If it is corrupt, attempt to download a new
 copy and restart.
-4. If the version specified in `version.txt is greater than the version specified in `getdown.txt`
+4. If the version specified in `version.txt` is greater than the version specified in `getdown.txt`
 proceed to the [Upgrade path](#upgrade-path), otherwise, proceed with the [Validation path](#validation-path).
 
 ### Validation path
