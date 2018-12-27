@@ -21,7 +21,7 @@ goals:
   and any other sinister entity that insinuates itself between us and our user. Getdown will use
   files that never change. For versioned application deployment (used in production systems), once
   a file is deployed at a certain path, its contents do not change (to understand how Getdown knows
-  when to download a new version see the [Design]).
+  when to download a new version see the [[Design]]).
 
   *Java Web Start frequently fails thanks to over aggressive caching proxies, proxies that mangle
   response headers, proxies that do strange things to the request URI. 'But it's the proxies that
