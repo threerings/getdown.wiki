@@ -106,7 +106,7 @@ and restart.
 3. Validate the MD5 digest of the `getdown.txt` file. If it is corrupt, attempt to download a new
 copy and restart.
 4. If the version specified in `version.txt is greater than the version specified in `getdown.txt`
-proceed to the Upgrade path, otherwise, proceed with the Validation path.
+proceed to the [Upgrade path](#upgrade-path), otherwise, proceed with the [Validation path](#validation-path).
 
 ### Validation path
 
@@ -119,7 +119,7 @@ itself.
 4. Compute the MD5 digest of the file and compare it with the value in the `digest.txt` file.
 5. If they are the same, create the validation file and continue with the next file.
 6. If they differ, delete the original file and return to step 2.
-7. Once all files are validated, proceed to the Execution path.
+7. Once all files are validated, proceed to the [Execution path](#execution-path).
 
 ### Upgrade path
 
@@ -128,9 +128,9 @@ itself.
 3. Download the `getdown.txt` and `digest.txt` files for that version to a temporary location.
 4. Validate the MD5 digest of both files, if either fails, return to step 3.
 5. Attempt to download a `patch.dat` file using the target version's `appbase`.
-6. If such a file was located, apply the patch, otherwise proceed to the Last ditch upgrade path.
+6. If such a file was located, apply the patch, otherwise proceed to the [Last ditch upgrade path](last-ditch-upgrade-path).
 7. Replace the `getdown.txt` and `digest.txt` files with the target version files.
-8. If we have reached the `version.txt` version, proceed to the Validation path otherwise return to
+8. If we have reached the `version.txt` version, proceed to the [Validation path](#validation-path) otherwise return to
 step 2 and install the next version.
 
 ### Last ditch upgrade path
@@ -139,7 +139,7 @@ step 2 and install the next version.
 2. Download the `getdown.txt` and `digest.txt` files for the target version.
 3. Validate the MD5 digest of both files, if either fails, return to step 2.
 4. Replace the current `getdown.txt` and `digest.txt` files with the target version files.
-5. Proceed to the Validation path. Any currently installed files that have changed from the
+5. Proceed to the [Validation path](#validation-path). Any currently installed files that have changed from the
 installed version to the desired version will fail their digest check and be deleted and
 redownloaded.
 
