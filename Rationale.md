@@ -2,7 +2,7 @@ _Why we decided to replace Java Web Start._
 
 ## Major design goals
 
-Java Web Start, how dost thee spite me? Let me count the ways. To illustrate why we should take the
+Java Web Start, how dost thou spite me? Let me count the ways. To illustrate why we should take the
 pains to implement such a system instead of using Java Web Start, let us state its primary design
 goals:
 
