@@ -26,7 +26,7 @@ argument (or system property) to your application when it is invoked. See below 
 Note: all control files are in UTF-8 encoding.
 
 The `getdown.txt` file looks like so:
-
+```shell-script
     # This indicates the version of the application defined by this
     # Getdown deployment file. It must be a single integer. If this
     # is omitted, this is assumed to be a non-versioned application
@@ -72,6 +72,7 @@ The `getdown.txt` file looks like so:
     # directory.
     apparg = peanuts
     apparg = %APPDIR%
+```
 
 The `digest.txt` file looks like so:
 
