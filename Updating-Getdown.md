@@ -34,7 +34,7 @@ The [Getdown test app] demonstrates this technique. You can look at the [pom.xml
 includes a `getdown-new.jar` file in its distribution. The relevant line of the [getdown.txt] file
 is here:
 
-```
+```shell-script
 # include the latest copy of getdown; app checks at startup whether it should upgrade getdown
 code = getdown-new.jar
 ```
@@ -43,7 +43,7 @@ We also pass the application root directory to the test app via a command line a
 can use it when upgrading Getdown. This is accomplished with this directive in the [getdown.txt]
 file:
 
-```
+```shell-script
 # pass the appdir to our app so that it can upgrade getdown
 apparg = %APPDIR%
 ```
