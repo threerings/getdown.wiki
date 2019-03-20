@@ -14,7 +14,7 @@ application to take over the Getdown window, so that you can provide a very appl
 
 Because Getdown must run as a signed applet, so that it has privileges to write to the user's file
 system and launch a separate JVM, you must sign the getdown-client.jar file with a
-[code signing certificate](https://download.oracle.com/javase/1.4.2/docs/guide/plugin/developer_guide/rsa_signing.html).
+[code signing certificate](https://docs.oracle.com/javase/tutorial/security/toolsign/index.html).
 
 As Getdown is a general purpose launching mechanism, it is also necessary to sign your Getdown
 metadata with the same certificate. Otherwise Getdown could be used by anyone to run arbitrary
