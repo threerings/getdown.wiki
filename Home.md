@@ -9,7 +9,7 @@ _Overview of the Getdown documentation._
 - [Using Getdown as an applet](wiki/Applet-Mode)
 - [Updating Getdown](wiki/Updating-Getdown)
 - [Using explicitly controlled versions](wiki/Versioned-Mode)
-- [Generating patch-files for faster updates](wiki/Version-Patches)
+- [Generating patch-files for faster updates](wiki/Versioned-Mode#using-patch-files)
 
 ## Background Documentation
 
