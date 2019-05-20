@@ -364,26 +364,27 @@ your application may require a newer version of the JVM, to work around bugs, or
 new features. As such, it is possible to instruct Getdown to download and install a private JVM for
 use when running your application.
 
-You are required to package the JVMs for the platforms you wish to support into `.jar` files that
-have the same structure as an installed version of that JVM. Examples of such `.jar` files can be
+You are required to package the JVMs for the platforms you wish to support into `.jar` or `.zip` files that
+have the same structure as an installed version of that JVM. Examples of such files can be
 seen [for Windows](https://download.threerings.net/yoclient/java_windows.jar) and
 [for Linux](https://download.threerings.net/yoclient/java_linux.jar).
 
-**Note**: the packed JVM must be in a top-level directory named `java_vm`. Getdown will unpack the
-JVM into the app directory and it must then be able to find:
+**Note**: the packed JVM must be in a top-level directory named `java_vm` (this name can be overriden by setting `java_local_dir` config). Getdown will unpack the JVM into the app directory and it must then be able to find:
 
 ```
 %appdir%/java_vm/bin/java (or java.exe for a Windows JVM)
 ```
 
-otherwise it will be unable to use the custom JVM and will fall back to the JVM used to launch
-Getdown.
+otherwise it will be unable to use the custom JVM and will fall back to the JVM used to launch Getdown.
 
 An example configuration for custom JVM installation is as follows:
 
     java_min_version = 1050006
+    java_local_dir = jre
     java_location = [windows] /client/java_windows.jar
-    java_location = [linux] /client/java_linux.jar
+    java_location = [linux] /client/java_linux.zip
+
+In this example (say on Linux) Getdown will download JVM from `%appbase%/client/java_linux.zip` to `%appdir%/jre.zip`, unpack it into `%appdir%` and then will try to launch your app using `%appbase%/jre/bin/java`, i.e. `java_linux.zip` should have top-level dir named the same as `java_local_dir`, `jre` in this case.
 
 The `java_min_version` directive specifies the minimum version of JVM needed. Note that
 `java_version` is supported as a legacy alias of `java_min_version`.
