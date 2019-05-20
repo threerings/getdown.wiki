@@ -358,7 +358,7 @@ See [Variable substitutions](#variable-substitutions) for the meaning of `%APPDI
 
 ### Custom Java Installation
 
-Getdown will run on a JVM from version 1.5 onward. It can be made to run on even earlier versions
+Getdown will run on a JVM from version 1.7 onward. It can be made to run on even earlier versions
 of the JVM, but those are so rare these days that it's probably not worth your trouble. However,
 your application may require a newer version of the JVM, to work around bugs, or take advantage of
 new features. As such, it is possible to instruct Getdown to download and install a private JVM for
