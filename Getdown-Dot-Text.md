@@ -47,6 +47,13 @@ By default, Getdown will download no more than two resources simultaneously. You
 lower) this value based on your preference for saturating the internets. Values below one will be
 clamped to one.
 
+### revalidate_policy
+
+By default, Getdown will only revalidate resources when the app is updated. It then creates marker
+files for all validated resources and skips validation for them on subsequent app launches to make
+the app launch much faster. To cause Getdown to revalidate resources prior to every application
+launch, use `always` as a revalidation policy.
+
 ## Code and Resource Configuration
 
 ### code
