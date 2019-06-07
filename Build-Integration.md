@@ -14,33 +14,6 @@ A [Maven plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) exists
 creation of the entire `appdir` based on the configuration in your `pom.xml`. See the plugin's
 project page for details on configuring it.
 
- ---
-
-Another [Maven plugin](https://bitbucket.org/joxley/getdown-maven-plugin) exists that just
-generates the `digest.txt` from a Maven build.
-
-You must ensure that a `getdown.txt` file is copied to the `target` (or specified `appdir`)
-directory during the build process. Then setup the plugin as shown below:
-
-```xml
-<plugin>
-  <groupId>org.bitbucket.joxley</groupId>
-  <artifactId>getdown-maven-plugin</artifactId>
-  <version>0.0.1</version>
-  <configuration>
-    <appdir>target/app</appdir> <!-- Defaults to target -->
-  </configuration>
-  <executions>
-    <execution>
-      <phase>package</phase>
-      <goals>
-        <goal>digest</goal>
-      </goals>
-    </execution>
-  </executions>
-</plugin>
-```
-
 ## Ant Integration
 
 Getdown provides an Ant task to generate a `digest.txt` file. We will assume that you have an Ant
