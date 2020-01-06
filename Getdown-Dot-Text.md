@@ -117,6 +117,16 @@ operating systems), use the `xresource` directive. For example:
 
 Such resources will be marked as executable so that they can be run from the shell.
 
+### classpath
+
+The `classpath` directive tells Getdown to add a file or directory to the classpath. The path to
+the file or directory will usually be relative to the app directory, but can also be an absolute
+path. This does not add a code or data resource to your application manifest, it is simply used to
+add to the classpath. An example use case would be specifying a number of `resource` directives
+which are all placed into a particular directory and then that directory could be added to the
+app's classpath with a `classpath` directive so that the resources could be loaded via the
+classpath.
+
 ### strict_comments
 
 When this directive is set to `true`, Getdown only treats `#` as a comment start character if it
@@ -376,7 +386,9 @@ have the same structure as an installed version of that JVM. Examples of such fi
 seen [for Windows](https://download.threerings.net/yoclient/java_windows.jar) and
 [for Linux](https://download.threerings.net/yoclient/java_linux.jar).
 
-**Note**: the packed JVM must be in a top-level directory named `java_vm` (this name can be overriden by setting `java_local_dir` config). Getdown will unpack the JVM into the app directory and it must then be able to find:
+**Note**: the packed JVM must be in a top-level directory named `java_vm` (this name can be
+overriden by setting `java_local_dir` config). Getdown will unpack the JVM into the app directory
+and it must then be able to find:
 
 ```
 %appdir%/java_vm/bin/java (or java.exe for a Windows JVM)
