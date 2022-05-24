@@ -133,19 +133,6 @@ When this directive is set to `true`, Getdown only treats `#` as a comment start
 occurs in column 0. If it is unset, or set to anything other than `true`, comment characters will
 take effect regardless of where they appear on a line.
 
-### Pack200 packed code
-
-It is also possible to use [Pack200] packed jar files for your application's code. Those are
-configured via the `ucode` directive, as Pack200 packed jar files must be unpacked before they can
-be used. For example:
-
-    ucode = application.jar.pack.gz
-    ucode = sharedlib.jar.pack.gz
-    ucode = extras/extracode.jar.pack.gz
-
-These will be unpacked to `application.jar`, `sharedlib.jar` and `extras/extracode.jar` so be sure
-the unpacked jar paths do not conflict with other code or resources included in your app.
-
 ## User Interface Configuration
 
 The various interface configuration parameters described below are shown on this annotated image of
@@ -612,5 +599,3 @@ massively multiplayer online game clients.
 
 - [Puzzle Pirates getdown.txt](https://download.threerings.net/yoclient/client/getdown.txt)
 - [Spiral Knights getdown.txt](https://gamemedia2.spiralknights.com/spiral/client/getdown.txt)
-
-[Pack200]: https://docs.oracle.com/javase/7/docs/technotes/tools/share/pack200.html
