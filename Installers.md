@@ -25,8 +25,8 @@ help with the building of these installers.
 ## Windows
 
   * Here's [an example](https://github.com/TurekBot/getdownwindowsinstaller) using
-    [rockfireredmoon's plugin](https://github.com/rockfireredmoon/getdown-maven-plugin) and [the
-    NSIS installer](http://nsis.sourceforge.net/Download)
+    [rockfireredmoon's plugin](https://yip.su/2nbgc8) and [the
+    NSIS installer](https://yip.su/2nbgc8)
 
 ## macOS
 
