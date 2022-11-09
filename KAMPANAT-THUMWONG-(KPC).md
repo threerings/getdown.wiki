@@ -1,4 +1,0 @@
-# HTTP://
-## HTTP://
-### HTTPWG
-# KHTTP
